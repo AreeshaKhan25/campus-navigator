@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Navigator — Design Preview</title>
+<meta name="description" content="Campus Navigator — a multi-university, role-based campus map and RAG assistant built with Flutter, Supabase and OpenStreetMap. Interactive design preview and APK download.">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:title" content="Campus Navigator — Design Preview">
+<meta property="og:description" content="Multi-university, role-based campus wayfinding with a pgvector-backed RAG assistant. Flutter · Supabase · OpenStreetMap.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="screenshots/home.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239055a2'/%3E%3Cpath d='M16 7l7 18-7-4-7 4z' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ======================== Preview workbench ======================== -->
+<div class="workbench" id="top">
+
+  <aside class="panel">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l8 19-8-4.6-8 4.6z" fill="#fff"/><path d="M12 2.5v14.4l8 4.6z" fill="#fff" fill-opacity=".55"/></svg>
+      </span>
+      <div>
+        <h1>Campus Navigator</h1>
+        <p>Raasta · UI System</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>Screen</h2>
+      <div class="group">
+        <button class="opt" data-s="splash"><span class="idx">01</span>Splash</button>
+        <button class="opt" data-s="welcome"><span class="idx">02</span>Welcome</button>
+        <button class="opt" data-s="login"><span class="idx">03</span>Log in</button>
+        <button class="opt" data-s="signup"><span class="idx">04</span>Sign up</button>
+        <button class="opt" data-s="home"><span class="idx">05</span>Home<span class="role">User</span></button>
+        <button class="opt" data-s="location-details"><span class="idx">06</span>Location<span class="role">User</span></button>
+        <button class="opt" data-s="navigation"><span class="idx">07</span>Navigation<span class="role">User</span></button>
+        <button class="opt" data-s="admin-route-editor"><span class="idx">08</span>Route editor<span class="role">Admin</span></button>
+      </div>
+    </section>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/AreeshaKhan25/campus-navigator/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download APK
+      </a>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="screen-meta">
+      <h3 id="metaTitle">Home</h3>
+      <p id="metaNote">Campus hero, quick sections and the Ask Navigator RAG entry point.</p>
+    </div>
+
+    <div class="stage-tools">
+      <div class="seg" role="group" aria-label="Shell theme">
+        <button class="seg-btn" data-t="light" aria-label="Light theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
+          <span>Light</span>
+        </button>
+        <button class="seg-btn" data-t="dark" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.4 8.4 0 019.8 4 8.6 8.6 0 1020 14.2z"/></svg>
+          <span>Dark</span>
+        </button>
+      </div>
+
+      <button class="tool" id="replay" aria-label="Replay screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 108.5-8.5A8.4 8.4 0 005.6 6.4"/><path d="M3.2 3.4v3.6h3.6"/></svg>
+        <span>Replay</span>
+      </button>
+
+      <a class="tool" href="https://github.com/AreeshaKhan25/campus-navigator">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.11-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.21 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.35 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+
+    <div class="device" id="device">
+      <div class="display">
+        <iframe id="screenFrame" title="Campus Navigator app screen"></iframe>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#about">
+      <span>About the project</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15M6 13.5l6 6 6-6"/></svg>
+    </a>
+  </main>
+</div>
+
+<!-- =========================== Content =========================== -->
+<div class="content">
+  <div class="wrap">
+
+    <section id="about">
+      <p class="eyebrow">VisioSpark · Tek-Knights</p>
+      <h2>One campus map, two very different jobs.</h2>
+      <p class="lede">
+        Campus Navigator is a single Flutter (Material&nbsp;3) application that serves students and visitors
+        a calm, low-cognitive-load wayfinding experience, while giving university focal persons a dense,
+        operational toolkit for capturing locations and authoring walking routes. Every tenant is isolated at
+        the database level by <code>university_id</code>, and admins can never self-register.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5 2.5V7L9 4.5m0 15.5l6 2.5m-6-2.5V4.5m6 18l5.5-2.5V4.5L15 7m0 15.5V7M9 4.5L15 7"/></svg></span>
+          <h3>Turn-by-turn campus routing</h3>
+          <p>OpenStreetMap tiles via <code>flutter_map</code>, polyline snapping, maneuver generation by turn angle, 30&nbsp;m off-route recalculation, 15&nbsp;m arrival detection and a 10× simulation mode for demos.</p>
+        </article>
+
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+          <h3>Out-of-band admin provisioning</h3>
+          <p>Public sign-up can only ever produce <code>role = 'user'</code>. Focal persons are verified off-platform, provisioned by CLI with a 20-character CSPRNG password, and forced to rotate it at first login.</p>
+        </article>
+
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8A8.5 8.5 0 0112.5 20a8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 014 11.5 8.5 8.5 0 018.7 3.9 8.4 8.4 0 0112.5 3h.5a8.5 8.5 0 018 8v.5z"/></svg></span>
+          <h3>Ask Navigator (RAG)</h3>
+          <p>A Supabase Edge Function embeds the question, retrieves from 768-dimension <code>pgvector</code> chunks of the campus knowledge base, answers with Gemini, and escalates to a live admin thread in one tap.</p>
+        </article>
+
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="2.6"/><path d="M12 21.5s7-5.6 7-11.5a7 7 0 10-14 0c0 5.9 7 11.5 7 11.5z"/></svg></span>
+          <h3>On-site GPS capture</h3>
+          <p>Ten-second inverse-variance averaging (<code>1/accuracy²</code>) with 2.5 MAD outlier rejection, mock-location detection, duplicate checks within 15&nbsp;m, and an offline outbox that syncs idempotently on reconnect.</p>
+        </article>
+
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18.5" cy="17" r="2.2"/></svg></span>
+          <h3>Paste any map link</h3>
+          <p>A 48-case-tested parser accepts Google, Apple, OSM and Waze URLs, short links with hop limits, decimal / DM / DMS notation, <code>geo:</code> URIs and full or short Plus Codes — and auto-corrects swapped coordinates.</p>
+        </article>
+
+        <article class="card">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5C3 5 5.5 4 9 4s6 1 6 2.5v11C15 19 12.5 20 9 20s-6-1-6-2.5v-11z"/><path d="M15 8.2c3.4.2 6 1.1 6 2.4v9.9"/><path d="M3 12c0 1.5 2.5 2.5 6 2.5s6-1 6-2.5"/></svg></span>
+          <h3>Row-Level Security throughout</h3>
+          <p>Every write to <code>sections</code>, <code>locations</code> and <code>routes</code> is gated by <code>is_university_admin(university_id)</code>, with triggers that stop an admin from reassigning their own tenant or role.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <p class="eyebrow">Screens</p>
+      <h2>Every screen, as designed.</h2>
+      <p class="lede">Eight reference screens from the Campus Navigator UI system. Click any screen to open it live in the device preview above.</p>
+
+      <div class="gallery">
+        <a class="shot" href="?screen=splash#top"><img src="screenshots/splash.png" alt="Splash screen with the Raasta brand reveal" loading="lazy"><figcaption><strong>Splash</strong><span>Session restore</span></figcaption></a>
+        <a class="shot" href="?screen=welcome#top"><img src="screenshots/welcome.png" alt="Welcome screen with user and admin entry points" loading="lazy"><figcaption><strong>Welcome</strong><span>Role entry point</span></figcaption></a>
+        <a class="shot" href="?screen=login#top"><img src="screenshots/login.png" alt="Log in screen with email, password and Google OAuth" loading="lazy"><figcaption><strong>Log in</strong><span>Email · Google · Admin</span></figcaption></a>
+        <a class="shot" href="?screen=signup#top"><img src="screenshots/signup.png" alt="Sign up screen with a read-only user account type chip" loading="lazy"><figcaption><strong>Sign up</strong><span>User role only</span></figcaption></a>
+        <a class="shot" href="?screen=home#top"><img src="screenshots/home.png" alt="User home screen with campus hero and quick sections" loading="lazy"><figcaption><strong>Home</strong><span>Sections · Ask Navigator</span></figcaption></a>
+        <a class="shot" href="?screen=location-details#top"><img src="screenshots/location-details.png" alt="Location details screen for CS Lab 3" loading="lazy"><figcaption><strong>Location details</strong><span>Metadata · Route handoff</span></figcaption></a>
+        <a class="shot" href="?screen=navigation#top"><img src="screenshots/navigation.png" alt="Active turn-by-turn navigation screen with live map" loading="lazy"><figcaption><strong>Active navigation</strong><span>Turn-by-turn · Off-route</span></figcaption></a>
+        <a class="shot" href="?screen=admin-route-editor#top"><img src="screenshots/admin-route-editor.png" alt="Admin route editor screen with waypoint tooling" loading="lazy"><figcaption><strong>Route editor</strong><span>Admin tooling</span></figcaption></a>
+      </div>
+    </section>
+
+    <section id="stack">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Stack &amp; verification.</h2>
+
+      <div class="spec">
+        <dl>
+          <dt>Client</dt>
+          <dd>Flutter · Material 3 · <code>provider</code> · 8 <code>ChangeNotifier</code> controllers</dd>
+
+          <dt>Maps</dt>
+          <dd><code>flutter_map</code> + OpenStreetMap tiles · <code>latlong2</code> · <code>geolocator</code></dd>
+
+          <dt>Backend</dt>
+          <dd>Supabase — Auth, PostgreSQL, Row-Level Security, Realtime, Edge Functions (Deno)</dd>
+
+          <dt>Search &amp; RAG</dt>
+          <dd><code>pgvector</code> (768-d embeddings) · <code>pg_trgm</code> indexes · Gemini via the <code>ask-navigator</code> function</dd>
+
+          <dt>Tenant isolation</dt>
+          <dd><code>university_id</code> on every scoped table, enforced by <code>is_university_admin()</code> policies and triggers</dd>
+
+          <dt>Design system</dt>
+          <dd>Plus Jakarta Sans · Amethyst <code>#9055A2</code> / Space Indigo <code>#2E294E</code> / Lilac <code>#D499B9</code> · 8&nbsp;dp grid</dd>
+
+          <dt>Verification</dt>
+          <dd><code>flutter analyze</code> clean · <strong>63 / 63</strong> tests passing · 16 automated RLS &amp; privacy checks passing</dd>
+
+          <dt>Android package</dt>
+          <dd><code>io.supabase.campusnav</code> · release APK attached to each GitHub release</dd>
+        </dl>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>Campus Navigator — Tek-Knights, VisioSpark competition entry.</span>
+      <a class="sep" href="https://github.com/AreeshaKhan25/campus-navigator">Repository</a>
+      <a href="https://github.com/AreeshaKhan25/campus-navigator/releases/latest">Releases</a>
+      <a href="https://github.com/AreeshaKhan25/campus-navigator/blob/main/ARCHITECTURE.md">Architecture</a>
+      <a href="https://github.com/AreeshaKhan25/campus-navigator/blob/main/SECURITY.md">Security</a>
+    </footer>
+
+  </div>
+</div>
+
+<script src="js/preview.js"></script>
+</body>
+</html>
