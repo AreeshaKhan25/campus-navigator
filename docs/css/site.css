@@ -51,7 +51,7 @@ img { display: block; max-width: 100%; }
   padding: 28px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   overflow-y: auto;
   max-height: 100vh;
   max-height: 100dvh;
@@ -94,7 +94,8 @@ img { display: block; max-width: 100%; }
   margin-bottom: 10px;
 }
 
-.group { display: flex; flex-direction: column; gap: 6px; }
+.group { display: flex; flex-direction: column; gap: 5px; }
+.panel .cta { margin-top: auto; }
 .group.row { flex-direction: row; gap: 6px; }
 .group.row .opt { flex: 1; justify-content: center; }
 

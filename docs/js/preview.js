@@ -7,35 +7,59 @@
   var SCREENS = {
     splash: {
       title: 'Splash',
-      note: 'Raasta brand reveal while Supabase restores the cached session.'
+      note: 'IntroScreen - brand reveal while AuthController restores the cached Supabase session.'
     },
     welcome: {
       title: 'Welcome',
-      note: 'Role entry point. Public sign-up can only ever produce role = user.'
+      note: 'WelcomeScreen - Sign in, Create account, Continue as visitor, and the register-your-university card.'
     },
     login: {
-      title: 'Log in',
-      note: 'Email/password and Google OAuth, with a separate Admin tab.'
+      title: 'Sign in',
+      note: 'AuthFlowScreen login sheet. The RoleSelectorPill switches between the User and Admin forms.'
     },
     signup: {
-      title: 'Sign up',
-      note: 'Read-only "Account type: User" chip — there is no role selector.'
+      title: 'Create account',
+      note: 'Sign-up sheet with the read-only "Account type: User" chip - public sign-up can only ever produce role = user.'
     },
     home: {
       title: 'User home',
-      note: 'Campus hero, quick sections and the Ask Navigator RAG entry point.'
+      note: 'UserHomeTab - WaveGradientHeader, search, the Ask Navigator card, section grid and recently viewed.'
     },
-    'location-details': {
+    browse: {
+      title: 'Browse Campus',
+      note: 'UserBrowseTab - all 15 seeded locations with live section filter chips.'
+    },
+    location: {
       title: 'Location details',
-      note: 'Metadata, timings and a one-tap handoff into turn-by-turn routing.'
+      note: 'LocationDetailsScreen - status badges, metadata rows, keywords, mini-map and the Navigate CTA.'
     },
     navigation: {
       title: 'Active navigation',
-      note: 'Live OSM map, step card, off-route detection and arrival threshold.'
+      note: 'ActiveNavigationScreen - step card, Starting point picker, Simulate walk, Recalculate and Finish.'
     },
-    'admin-route-editor': {
-      title: 'Admin route editor',
-      note: 'Focal-person tooling: pin capture, polyline editing and publishing.'
+    messages: {
+      title: 'Messages',
+      note: 'MessagesInboxTab - support threads between students and campus admins over Supabase Realtime.'
+    },
+    profile: {
+      title: 'Profile',
+      note: 'ProfileTab - campus switcher, Dark Mode and Roman Urdu toggles, sign-out dialog.'
+    },
+    'admin-dashboard': {
+      title: 'Admin dashboard',
+      note: 'AdminDashboardTab - four stat cards, quick actions and the offline Pending sync outbox.'
+    },
+    'admin-sections': {
+      title: 'Admin sections',
+      note: 'AdminSectionsTab - create, edit and delete sections; every write passes is_university_admin().'
+    },
+    'admin-capture': {
+      title: 'Capture Location',
+      note: 'AdminCaptureLocationScreen - averaged GPS fix, map-link parser and Pick on map, with duplicate detection.'
+    },
+    'admin-route': {
+      title: 'Route editor',
+      note: 'AdminRouteEditorScreen - tap waypoints or record live GPS, then publish the polyline.'
     }
   };
 

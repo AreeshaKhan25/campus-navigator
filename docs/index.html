@@ -37,16 +37,34 @@
     </div>
 
     <section>
-      <h2>Screen</h2>
+      <h2>Auth flow</h2>
       <div class="group">
         <button class="opt" data-s="splash"><span class="idx">01</span>Splash</button>
         <button class="opt" data-s="welcome"><span class="idx">02</span>Welcome</button>
-        <button class="opt" data-s="login"><span class="idx">03</span>Log in</button>
-        <button class="opt" data-s="signup"><span class="idx">04</span>Sign up</button>
+        <button class="opt" data-s="login"><span class="idx">03</span>Sign in</button>
+        <button class="opt" data-s="signup"><span class="idx">04</span>Create account</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>User shell</h2>
+      <div class="group">
         <button class="opt" data-s="home"><span class="idx">05</span>Home<span class="role">User</span></button>
-        <button class="opt" data-s="location-details"><span class="idx">06</span>Location<span class="role">User</span></button>
-        <button class="opt" data-s="navigation"><span class="idx">07</span>Navigation<span class="role">User</span></button>
-        <button class="opt" data-s="admin-route-editor"><span class="idx">08</span>Route editor<span class="role">Admin</span></button>
+        <button class="opt" data-s="browse"><span class="idx">06</span>Browse<span class="role">User</span></button>
+        <button class="opt" data-s="location"><span class="idx">07</span>Location<span class="role">User</span></button>
+        <button class="opt" data-s="navigation"><span class="idx">08</span>Navigation<span class="role">User</span></button>
+        <button class="opt" data-s="messages"><span class="idx">09</span>Messages<span class="role">User</span></button>
+        <button class="opt" data-s="profile"><span class="idx">10</span>Profile<span class="role">User</span></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Admin shell</h2>
+      <div class="group">
+        <button class="opt" data-s="admin-dashboard"><span class="idx">11</span>Dashboard<span class="role">Admin</span></button>
+        <button class="opt" data-s="admin-sections"><span class="idx">12</span>Sections<span class="role">Admin</span></button>
+        <button class="opt" data-s="admin-capture"><span class="idx">13</span>Capture<span class="role">Admin</span></button>
+        <button class="opt" data-s="admin-route"><span class="idx">14</span>Route editor<span class="role">Admin</span></button>
       </div>
     </section>
 
@@ -156,7 +174,7 @@
     <section id="screens">
       <p class="eyebrow">Screens</p>
       <h2>Every screen, as designed.</h2>
-      <p class="lede">Eight reference screens from the Campus Navigator UI system. Click any screen to open it live in the device preview above.</p>
+      <p class="lede">Eight reference screens from the Stitch UI system that the Flutter widgets were built against. Click any of them to open the matching live screen in the device preview above — the preview runs the real components, so all fourteen screens in the sidebar are interactive.</p>
 
       <div class="gallery">
         <a class="shot" href="?screen=splash#top"><img src="screenshots/splash.png" alt="Splash screen with the Raasta brand reveal" loading="lazy"><figcaption><strong>Splash</strong><span>Session restore</span></figcaption></a>
@@ -164,9 +182,9 @@
         <a class="shot" href="?screen=login#top"><img src="screenshots/login.png" alt="Log in screen with email, password and Google OAuth" loading="lazy"><figcaption><strong>Log in</strong><span>Email · Google · Admin</span></figcaption></a>
         <a class="shot" href="?screen=signup#top"><img src="screenshots/signup.png" alt="Sign up screen with a read-only user account type chip" loading="lazy"><figcaption><strong>Sign up</strong><span>User role only</span></figcaption></a>
         <a class="shot" href="?screen=home#top"><img src="screenshots/home.png" alt="User home screen with campus hero and quick sections" loading="lazy"><figcaption><strong>Home</strong><span>Sections · Ask Navigator</span></figcaption></a>
-        <a class="shot" href="?screen=location-details#top"><img src="screenshots/location-details.png" alt="Location details screen for CS Lab 3" loading="lazy"><figcaption><strong>Location details</strong><span>Metadata · Route handoff</span></figcaption></a>
+        <a class="shot" href="?screen=location#top"><img src="screenshots/location-details.png" alt="Location details screen for CS Lab 3" loading="lazy"><figcaption><strong>Location details</strong><span>Metadata · Route handoff</span></figcaption></a>
         <a class="shot" href="?screen=navigation#top"><img src="screenshots/navigation.png" alt="Active turn-by-turn navigation screen with live map" loading="lazy"><figcaption><strong>Active navigation</strong><span>Turn-by-turn · Off-route</span></figcaption></a>
-        <a class="shot" href="?screen=admin-route-editor#top"><img src="screenshots/admin-route-editor.png" alt="Admin route editor screen with waypoint tooling" loading="lazy"><figcaption><strong>Route editor</strong><span>Admin tooling</span></figcaption></a>
+        <a class="shot" href="?screen=admin-route#top"><img src="screenshots/admin-route-editor.png" alt="Admin route editor screen with waypoint tooling" loading="lazy"><figcaption><strong>Route editor</strong><span>Admin tooling</span></figcaption></a>
       </div>
     </section>
 
