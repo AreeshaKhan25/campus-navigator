@@ -247,15 +247,26 @@ duplicate detection, multi-university isolation, realtime sync — is logged in
 
 ## Design preview
 
-[`docs/`](docs) is published to GitHub Pages as an interactive preview: a device frame with a screen
-switcher, light and dark shell themes, and arrow-key navigation through the flow.
+[`docs/`](docs) is published to GitHub Pages as a **clickable prototype**, not a static gallery.
+The screens respond to taps the way the app does:
+
+- **Real navigation between screens** — Create Account opens Sign up, Log In signs you in to Home,
+  Navigate starts routing, End Route returns Home. The sidebar follows along.
+- **Ask Navigator works.** Ask about a lab, the library, accessibility or admin registration and it
+  answers from a canned copy of the knowledge base, citing the `knowledge/*.md` file it retrieved
+  from — and offers to escalate when it has no match.
+- **Live search** on Home filters the campus sections as you type.
+- **Bottom sheets** for Browse, Messages, Profile, notifications and the campus switcher.
+- Form validation, bookmark and mute toggles, floor pickers, simulation speed, ripples and toasts.
+- Light and dark shell themes, and ← → to step through the flow.
 
 ```bash
 cd docs && python -m http.server 8080   # then open http://localhost:8080
 ```
 
-The preview is shell only — it renders the HTML reference screens from `docs/screens/`, which are
-the same designs the Flutter widgets implement.
+The interaction layer is [`docs/js/screen.js`](docs/js/screen.js); it is preview-only and ships
+nothing into the Flutter app. The screens themselves are the HTML reference designs in
+`docs/screens/`, which are what the Flutter widgets implement.
 
 ---
 
