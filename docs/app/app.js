@@ -23,9 +23,9 @@
   /* Seed data — lib/data/fake_seed.dart                                   */
   /* ===================================================================== */
 
-  var UNIVERSITY = 'FAST-NUCES Islamabad Campus';
-  var USER = { name: 'Areesha Khan', email: 'areesha.khan@university.edu.pk', role: 'User' };
-  var ADMIN = { name: 'Campus Admin', email: 'focal.person@nu.edu.pk', role: 'Admin' };
+  var UNIVERSITY = 'COMSATS Wah';
+  var USER = { name: 'Areesha Khan', email: 'areesha.khan@wah.comsats.edu.pk', role: 'User' };
+  var ADMIN = { name: 'Campus Admin', email: 'focal.person@wah.comsats.edu.pk', role: 'Admin' };
 
   var SECTIONS = [
     { id: 'sec-lecture-rooms', name: 'Lecture Rooms', desc: 'Main academic lecture theatres and smart classrooms across Blocks A and B.' },
@@ -586,7 +586,7 @@
         '<button class="role-tab' + (admin ? ' on' : '') + '" data-act="role" data-role="admin">' + icon('admin_panel_settings') + '<strong>Admin</strong><span>University admin</span></button>' +
       '</div>' +
 
-      '<div class="mt18">' + field({ label: admin ? 'Official email' : 'Email', hint: admin ? 'focal.person@university.edu.pk' : 'areesha.khan@university.edu.pk', icon: 'mail', id: 'email', type: 'email', value: admin ? 'focal.person@nu.edu.pk' : 'areesha.khan@university.edu.pk' }) + '</div>' +
+      '<div class="mt18">' + field({ label: admin ? 'Official email' : 'Email', hint: admin ? 'focal.person@wah.comsats.edu.pk' : 'areesha.khan@wah.comsats.edu.pk', icon: 'mail', id: 'email', type: 'email', value: admin ? 'focal.person@wah.comsats.edu.pk' : 'areesha.khan@wah.comsats.edu.pk' }) + '</div>' +
       '<div class="mt12">' + field({ label: 'Password', hint: 'Enter your password', icon: 'lock', id: 'pw', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +
 
       '<div class="row mt12" style="justify-content:space-between">' +
@@ -617,7 +617,7 @@
       '<span class="badge-chip info" style="border:1px solid rgba(144,85,162,.3)">' + icon('person') + 'Account type: User</span>' +
       '<div class="t-display-sm mt12" style="font-size:26px">Create account</div>' +
       '<div class="mt16">' + field({ label: 'Full name', hint: 'Areesha Khan', icon: 'person', id: 'name', value: 'Areesha Khan' }) + '</div>' +
-      '<div class="mt12">' + field({ label: 'Email', hint: 'areesha.khan@university.edu.pk', icon: 'mail', id: 'email2', type: 'email', value: 'areesha.khan@university.edu.pk' }) + '</div>' +
+      '<div class="mt12">' + field({ label: 'Email', hint: 'areesha.khan@wah.comsats.edu.pk', icon: 'mail', id: 'email2', type: 'email', value: 'areesha.khan@wah.comsats.edu.pk' }) + '</div>' +
       '<div class="mt12">' + field({ label: 'Password', hint: 'At least 6 characters', icon: 'lock', id: 'pw2', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +
       '<div class="mt8 pw-bar"><i class="on" style="background:var(--success)"></i><i class="on" style="background:var(--success)"></i><i class="on" style="background:var(--success)"></i></div>' +
       '<div class="mt12">' + field({ label: 'Confirm password', hint: 'Re-enter password', icon: 'lock_reset', id: 'pw3', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +
@@ -923,8 +923,8 @@
   /* ---- MessagesInboxTab ---- */
   V.messages = function () {
     var threads = [
-      { who: 'Campus Admin · FAST-ISB', sub: 'Block B entrance closed', last: 'The east entrance reopens on Monday — use the courtyard door until then.', when: '5h', unread: 1 },
-      { who: 'Campus Admin · FAST-ISB', sub: 'Missing room C-305', last: 'Added AI & Data Science Faculty Offices to Teachers\' Offices. Route coming soon.', when: '2d', unread: 1 },
+      { who: 'Campus Admin · COMSATS Wah', sub: 'Block B entrance closed', last: 'The east entrance reopens on Monday — use the courtyard door until then.', when: '5h', unread: 1 },
+      { who: 'Campus Admin · COMSATS Wah', sub: 'Missing room C-305', last: 'Added AI & Data Science Faculty Offices to Teachers\' Offices. Route coming soon.', when: '2d', unread: 1 },
       { who: 'Ask Navigator (escalated)', sub: 'Exam hall allocation', last: 'Your question was escalated — an admin will reply here.', when: '4d', unread: 0 }
     ];
     return '<div class="scroll pb-nav">' +
