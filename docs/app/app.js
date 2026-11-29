@@ -24,7 +24,7 @@
   /* ===================================================================== */
 
   var UNIVERSITY = 'FAST-NUCES Islamabad Campus';
-  var USER = { name: 'Ayesha Malik', email: 'ayesha.malik@university.edu.pk', role: 'User' };
+  var USER = { name: 'Areesha Khan', email: 'areesha.khan@university.edu.pk', role: 'User' };
   var ADMIN = { name: 'Campus Admin', email: 'focal.person@nu.edu.pk', role: 'Admin' };
 
   var SECTIONS = [
@@ -454,21 +454,65 @@
 
   var V = {};
 
-  /* ---- Intro / splash (lib/ui/intro/intro_screen.dart) ---- */
+  /* ---- IntroScreen (lib/ui/intro/intro_screen.dart) ----
+     PastelWaveBackdrop + the Raasta logo lockup, the Skip pill and the
+     three-dot progress indicator. The controller runs for 3200 ms and the
+     active dot is (t * 6) floor % 3, so it steps every 533 ms. */
   V.splash = function () {
     setTimeout(function () { go('welcome'); }, 3200);
-    return '<div style="flex:1;display:grid;place-items:center;background:var(--cta-gradient);position:relative;overflow:hidden">' +
-      '<div style="position:absolute;inset:0;opacity:.3;background-image:url(\'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 800%22 preserveAspectRatio=%22none%22><path d=%22M0,200 C100,150 200,260 400,200%22 fill=%22none%22 stroke=%22white%22 stroke-opacity=%22.3%22 stroke-width=%222%22/><path d=%22M0,420 C120,360 240,480 400,420%22 fill=%22none%22 stroke=%22white%22 stroke-opacity=%22.22%22 stroke-width=%222%22/><path d=%22M0,620 C100,570 220,680 400,620%22 fill=%22none%22 stroke=%22white%22 stroke-opacity=%22.3%22 stroke-width=%222%22/></svg>\');background-size:100% 100%"></div>' +
-      '<div class="col" style="align-items:center;gap:18px;position:relative">' +
-        '<svg width="76" height="86" viewBox="0 0 76 86" aria-hidden="true">' +
-          '<path d="M38 4 L70 20 L70 52 C70 68 56 78 38 82 C20 78 6 68 6 52 L6 20 Z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2.4"/>' +
-          '<path d="M38 24 L50 56 L38 48 L26 56 Z" fill="#fff"/>' +
-        '</svg>' +
-        '<div style="font:700 21px/1.2 var(--font);color:#fff;letter-spacing:-.3px">Campus Navigator</div>' +
-        '<div style="font:500 12.5px/1.3 var(--font);color:rgba(255,255,255,.82)">Find any room, office or lab on campus</div>' +
-        '<div class="spin" style="width:26px;height:26px;border-color:rgba(255,255,255,.3);border-top-color:#fff;margin-top:6px"></div>' +
+
+    setTimeout(function () {
+      var dots = [].slice.call(document.querySelectorAll('.sp-dot'));
+      if (!dots.length) return;
+      var t0 = Date.now();
+      var tick = setInterval(function () {
+        var v = ((Date.now() - t0) / 3200) % 1;
+        var active = Math.floor(v * 6) % 3;
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === active); });
+        if (Date.now() - t0 > 3400) clearInterval(tick);
+      }, 120);
+    }, 0);
+
+    return '<div class="splash">' +
+      '<div class="splash-waves" aria-hidden="true"></div>' +
+
+      '<div class="splash-top">' +
+        '<button class="skip-pill ripple-host" data-act="skip">Skip</button>' +
       '</div>' +
-      '<button class="btn-text" data-act="skip" style="position:absolute;bottom:26px;color:rgba(255,255,255,.9)">Skip ' + icon('chevron_right') + '</button>' +
+
+      '<div class="splash-mid">' +
+        '<div class="raasta-mark">' +
+          '<svg viewBox="0 0 200 200" role="img" aria-label="Raasta Campus Navigator">' +
+            '<defs>' +
+              '<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#b9a7e6"/>' +
+                '<stop offset="48%" stop-color="#e3a7c8"/>' +
+                '<stop offset="100%" stop-color="#f7c9a6"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect x="0" y="0" width="200" height="200" rx="52" fill="url(#rg)"/>' +
+            /* mortarboard, then the cap band, then the pin on top */
+            '<path d="M100 30 L166 56 L100 82 L34 56 Z" fill="#2a2550"/>' +
+            '<path d="M70 69 L70 83 Q100 105 130 83 L130 69 Q100 91 70 69 Z" fill="#2a2550"/>' +
+            '<path d="M166 56 L166 92" stroke="#2a2550" stroke-width="5" stroke-linecap="round"/>' +
+            '<circle cx="166" cy="98" r="6.5" fill="#2a2550"/>' +
+            '<path d="M100 74 C78 74 60 92 60 115 C60 141 86 160 100 176 C114 160 140 141 140 115 C140 92 122 74 100 74 Z" fill="#fff" stroke="#2a2550" stroke-width="9" stroke-linejoin="round"/>' +
+            '<circle cx="100" cy="116" r="22" fill="none" stroke="#2a2550" stroke-width="4"/>' +
+            '<path d="M112 103 L104 121 L100 116 Z" fill="#2a2550"/>' +
+            '<path d="M88 129 L96 111 L100 116 Z" fill="#2a2550"/>' +
+          '</svg>' +
+        '</div>' +
+
+        '<div class="raasta-urdu">\u0631\u0627\u0633\u062a\u06c1</div>' +
+        '<div class="raasta-word">RAASTA</div>' +
+
+        '<div class="splash-tagline">Find your way around campus</div>' +
+        '<div class="splash-sub">Campus Navigator \u00b7 Smart Multi-University Guide</div>' +
+      '</div>' +
+
+      '<div class="splash-dots">' +
+        '<span class="sp-dot"></span><span class="sp-dot on"></span><span class="sp-dot"></span>' +
+      '</div>' +
       '</div>';
   };
 
@@ -542,7 +586,7 @@
         '<button class="role-tab' + (admin ? ' on' : '') + '" data-act="role" data-role="admin">' + icon('admin_panel_settings') + '<strong>Admin</strong><span>University admin</span></button>' +
       '</div>' +
 
-      '<div class="mt18">' + field({ label: admin ? 'Official email' : 'Email', hint: admin ? 'focal.person@university.edu.pk' : 'ayesha.malik@university.edu.pk', icon: 'mail', id: 'email', type: 'email', value: admin ? 'focal.person@nu.edu.pk' : 'ayesha.malik@university.edu.pk' }) + '</div>' +
+      '<div class="mt18">' + field({ label: admin ? 'Official email' : 'Email', hint: admin ? 'focal.person@university.edu.pk' : 'areesha.khan@university.edu.pk', icon: 'mail', id: 'email', type: 'email', value: admin ? 'focal.person@nu.edu.pk' : 'areesha.khan@university.edu.pk' }) + '</div>' +
       '<div class="mt12">' + field({ label: 'Password', hint: 'Enter your password', icon: 'lock', id: 'pw', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +
 
       '<div class="row mt12" style="justify-content:space-between">' +
@@ -572,8 +616,8 @@
     return authScaffold(
       '<span class="badge-chip info" style="border:1px solid rgba(144,85,162,.3)">' + icon('person') + 'Account type: User</span>' +
       '<div class="t-display-sm mt12" style="font-size:26px">Create account</div>' +
-      '<div class="mt16">' + field({ label: 'Full name', hint: 'Ayesha Malik', icon: 'person', id: 'name', value: 'Ayesha Malik' }) + '</div>' +
-      '<div class="mt12">' + field({ label: 'Email', hint: 'ayesha.malik@university.edu.pk', icon: 'mail', id: 'email2', type: 'email', value: 'ayesha.malik@university.edu.pk' }) + '</div>' +
+      '<div class="mt16">' + field({ label: 'Full name', hint: 'Areesha Khan', icon: 'person', id: 'name', value: 'Areesha Khan' }) + '</div>' +
+      '<div class="mt12">' + field({ label: 'Email', hint: 'areesha.khan@university.edu.pk', icon: 'mail', id: 'email2', type: 'email', value: 'areesha.khan@university.edu.pk' }) + '</div>' +
       '<div class="mt12">' + field({ label: 'Password', hint: 'At least 6 characters', icon: 'lock', id: 'pw2', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +
       '<div class="mt8 pw-bar"><i class="on" style="background:var(--success)"></i><i class="on" style="background:var(--success)"></i><i class="on" style="background:var(--success)"></i></div>' +
       '<div class="mt12">' + field({ label: 'Confirm password', hint: 'Re-enter password', icon: 'lock_reset', id: 'pw3', type: 'password', eye: true, value: 'Campus@2026' }) + '</div>' +

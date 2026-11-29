@@ -1145,3 +1145,112 @@ input:-webkit-autofill:active {
   color: var(--on-surface);
   border-color: rgba(227, 216, 241, 0.24);
 }
+
+/* ====================== IntroScreen / splash ======================
+   PastelWaveBackdrop: headerWaveGradientLight on the diagonal, overlaid
+   with white wave strokes at 30% / 18% opacity. */
+
+.splash {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8c1c5 0%, #d9a8c4 46%, #ddc8e8 100%);
+  padding: 14px 20px 20px;
+}
+
+.splash-waves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 880' preserveAspectRatio='none'><g fill='none' stroke='white'><path d='M-20,70 C90,34 180,104 420,62' stroke-opacity='0.30' stroke-width='1.4'/><path d='M-20,152 C100,112 190,186 420,140' stroke-opacity='0.18' stroke-width='1'/><path d='M-20,238 C90,198 200,272 420,226' stroke-opacity='0.30' stroke-width='1.4'/><path d='M-20,330 C110,288 200,364 420,316' stroke-opacity='0.18' stroke-width='1'/><path d='M-20,430 C90,390 210,462 420,414' stroke-opacity='0.30' stroke-width='1.4'/><path d='M-20,536 C110,496 200,570 420,520' stroke-opacity='0.18' stroke-width='1'/><path d='M-20,642 C90,602 210,676 420,626' stroke-opacity='0.30' stroke-width='1.4'/><path d='M-20,742 C110,702 200,778 420,728' stroke-opacity='0.18' stroke-width='1'/><path d='M-20,836 C90,796 210,870 420,820' stroke-opacity='0.30' stroke-width='1.4'/></g></svg>");
+  background-size: 100% 100%;
+}
+
+.splash > *:not(.splash-waves) { position: relative; z-index: 1; }
+
+.splash-top { width: 100%; display: flex; justify-content: flex-end; flex: none; }
+
+.skip-pill {
+  min-width: 64px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  color: var(--space-indigo);
+  font: 600 15px/1 var(--font);
+}
+
+.splash-mid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.raasta-mark {
+  width: min(40vw, 172px);
+  max-height: 24vh;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 10px 26px rgba(46, 41, 78, 0.16));
+  animation: splash-in 700ms var(--ease) both;
+}
+.raasta-mark svg { width: 100%; height: 100%; display: block; }
+
+@keyframes splash-in {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.raasta-urdu {
+  margin-top: 18px;
+  font-family: "Noto Naskh Arabic", "Segoe UI", serif;
+  font-size: 42px;
+  line-height: 1.18;
+  font-weight: 700;
+  color: #2a2550;
+  direction: rtl;
+}
+
+.raasta-word {
+  margin-top: 2px;
+  font: 800 27px/1.1 var(--font);
+  letter-spacing: 6.5px;
+  text-indent: 7px;
+  color: #2a2550;
+}
+
+.splash-tagline {
+  margin-top: 18px;
+  font: 600 15px/1.38 var(--font);
+  letter-spacing: -0.15px;
+  color: #2a2550;
+}
+
+.splash-sub {
+  margin-top: 4px;
+  font: 500 12px/1.38 var(--font);
+  color: rgba(42, 37, 80, 0.62);
+}
+
+.splash-tagline, .splash-sub { animation: splash-up 700ms 260ms var(--ease) both; }
+@keyframes splash-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.splash-dots { display: flex; gap: 8px; align-items: center; flex: none; padding-bottom: 20px; }
+.sp-dot {
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  transition: width 0.2s var(--ease), background 0.2s var(--ease);
+}
+.sp-dot.on { width: 20px; background: var(--amethyst); }

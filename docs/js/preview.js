@@ -87,7 +87,7 @@
 
   /* Bumped whenever docs/app/* changes so returning visitors are not
      served a stale screen out of the HTTP cache. */
-  var BUILD = '1795913375';
+  var BUILD = '1795913987';
 
   function load() {
     frame.src = 'screens/' + screen + '.html?v=' + BUILD;
