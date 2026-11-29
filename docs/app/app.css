@@ -236,8 +236,8 @@ input { font: inherit; color: inherit; }
   text-align: left;
 }
 .search-pill .mi { font-size: 20px; color: var(--amethyst); }
-.search-pill span { font: 400 14px/1 var(--font); color: var(--blue-slate); }
-[data-mode="dark"] .search-pill span { color: var(--on-surface-muted); }
+.search-pill > span:not(.mi) { font: 400 14px/1 var(--font); color: var(--blue-slate); }
+[data-mode="dark"] .search-pill > span:not(.mi) { color: var(--on-surface-muted); }
 
 .search-input {
   flex: 1;
@@ -444,7 +444,7 @@ input { font: inherit; color: inherit; }
 [data-mode="dark"] .role-tab { color: var(--on-surface-muted); }
 .role-tab .mi { font-size: 17px; }
 .role-tab strong { font: 700 13px/1.2 var(--font); }
-.role-tab span { font: 500 10.5px/1.2 var(--font); opacity: 0.75; }
+.role-tab > span:not(.mi) { font: 500 10.5px/1.2 var(--font); opacity: 0.75; }
 .role-tab.on, .role-tab.on * { color: #fff; }
 
 /* ---- inputs (LabeledInputField) ---- */
@@ -525,7 +525,7 @@ input { font: inherit; color: inherit; }
   display: flex; align-items: center; gap: 10px;
 }
 .offline-banner .mi { font-size: 18px; color: var(--camel); flex: none; }
-.offline-banner span { font: 600 12px/1.35 var(--font); }
+.offline-banner > span:not(.mi) { font: 600 12px/1.35 var(--font); }
 
 /* ====================== FloatingPillNavBar ====================== */
 
@@ -545,41 +545,54 @@ input { font: inherit; color: inherit; }
   pointer-events: auto;
   display: flex;
   align-items: flex-end;
-  padding: 0 10px 8px;
-  filter: drop-shadow(0 8px 22px rgba(46, 41, 78, 0.18));
+  padding: 0 8px;
+  filter: drop-shadow(0 8px 22px rgba(46, 41, 78, 0.16));
 }
 
-/* _WavyCenterHumpNavPainter — pill with a raised hump in the middle */
+/* _WavyCenterHumpNavPainter — a pill with a raised circular hump in the
+   middle. Built from two same-coloured shapes so it stays crisp at any
+   width instead of stretching a fixed-ratio mask. */
 .pill-nav::before {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0; right: 0; top: 18px; bottom: 0;
   background: var(--card);
-  -webkit-mask-image: var(--hump);
-  mask-image: var(--hump);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  --hump: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 76' preserveAspectRatio='none'><path d='M34,18 H176 C186,18 190,10 196,5 C203,-1 214,-2 220,-2 C226,-2 237,-1 244,5 C250,10 254,18 264,18 H406 C424,18 438,32 438,48 C438,64 424,74 406,74 H34 C16,74 2,64 2,48 C2,32 16,18 34,18 Z' fill='black'/></svg>");
+  border-radius: 29px;
+}
+.pill-nav::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 70px; height: 70px;
+  margin-left: -35px;
+  border-radius: 50%;
+  background: var(--card);
 }
 
 .nav-slot {
   position: relative;
   z-index: 1;
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   height: 58px;
+  padding: 0 2px;
   color: var(--blue-slate);
   transition: color 0.18s var(--ease);
 }
 [data-mode="dark"] .nav-slot { color: var(--on-surface-muted); }
-.nav-slot .mi { font-size: 23px; }
-.nav-slot span { font: 600 10px/1 var(--font); }
+.nav-slot .mi { font-size: 22px; }
+.nav-slot > span:not(.mi) {
+  font: 600 10px/1.1 var(--font);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .nav-slot.on { color: var(--amethyst); }
 [data-mode="dark"] .nav-slot.on { color: var(--lilac); }
 .nav-slot.on .mi { font-variation-settings: "FILL" 1; }
@@ -587,39 +600,40 @@ input { font: inherit; color: inherit; }
 .nav-slot .dot {
   position: absolute;
   top: 6px;
-  right: 50%;
-  margin-right: -17px;
+  left: 50%;
+  margin-left: 6px;
   min-width: 15px; height: 15px;
   border-radius: 999px;
   background: var(--error);
   color: #fff;
   font: 700 9px/15px var(--font);
+  font-style: normal;
   text-align: center;
   padding: 0 3px;
 }
 
-/* _GlowingCenterOrbButton */
+/* _GlowingCenterOrbButton — sits in the hump, centred on it. */
 .nav-orb-slot {
   position: relative;
   z-index: 2;
   width: 72px;
   flex: none;
-  display: grid;
-  place-items: center;
   height: 76px;
 }
 
 .nav-orb {
-  width: 54px; height: 54px;
-  margin-bottom: 14px;
+  position: absolute;
+  left: 50%; top: 8px;
+  width: 56px; height: 56px;
+  margin-left: -28px;
   border-radius: 999px;
   background: var(--cta-gradient);
   color: #fff;
   display: grid; place-items: center;
-  box-shadow: 0 0 0 5px var(--card), 0 6px 18px rgba(144, 85, 162, 0.5);
+  box-shadow: 0 6px 18px rgba(144, 85, 162, 0.45);
   transition: transform 0.18s var(--ease);
 }
-.nav-orb .mi { font-size: 27px; }
+.nav-orb .mi { font-size: 28px; }
 .nav-orb:active { transform: scale(0.94); }
 
 /* ====================== app bars & screens ====================== */
@@ -667,7 +681,7 @@ input { font: inherit; color: inherit; }
 }
 .quick .mi { font-size: 22px; color: var(--amethyst); }
 [data-mode="dark"] .quick .mi { color: var(--lilac); }
-.quick span { font: 600 11.5px/1.25 var(--font); }
+.quick > span:not(.mi) { font: 600 11.5px/1.25 var(--font); }
 
 /* list rows */
 .list-card {
@@ -892,4 +906,242 @@ input { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- icon font guard -------------------------------------------------
+   Utility classes elsewhere use the `font` shorthand, which resets
+   font-family. .mi must always win so ligature names never leak as text. */
+.mi {
+  font-family: "Material Symbols Rounded" !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-feature-settings: "liga" !important;
+}
+
+/* ====================== home screen ====================== */
+
+/* slim app bar inside the gradient */
+.appbar { display: flex; align-items: center; gap: 10px; }
+.appbar .logo {
+  width: 32px; height: 32px; border-radius: 10px;
+  background: var(--cta-gradient);
+  display: grid; place-items: center; flex: none;
+}
+.appbar .logo svg { width: 17px; height: 19px; }
+.appbar .wordmark {
+  font: 800 13.5px/1.2 var(--font);
+  letter-spacing: -0.2px;
+  color: var(--space-indigo);
+}
+[data-mode="dark"] .appbar .wordmark { color: var(--on-surface); }
+
+.avatar-wrap { position: relative; flex: none; }
+.avatar-wrap .online {
+  position: absolute; right: 0; bottom: 0;
+  width: 13px; height: 13px; border-radius: 999px;
+  background: var(--success);
+  border: 2.5px solid var(--card);
+}
+
+.bell { position: relative; }
+.bell .ping {
+  position: absolute; top: 7px; right: 8px;
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--error);
+  border: 1.5px solid var(--card);
+}
+
+/* sync strip under the greeting */
+.sync-strip {
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--space-indigo);
+}
+[data-mode="dark"] .sync-strip { background: rgba(227, 216, 241, 0.1); color: var(--on-surface-muted); }
+.sync-strip .mi { font-size: 15px; flex: none; }
+.sync-strip span { font: 500 11.5px/1.3 var(--font); }
+
+.mic {
+  width: 32px; height: 32px; flex: none;
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--amethyst);
+  display: grid; place-items: center;
+}
+.mic .mi { font-size: 18px; }
+[data-mode="dark"] .mic { background: rgba(227, 216, 241, 0.12); color: var(--lilac); }
+
+/* filter chip rail */
+.rail {
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  padding: 2px 20px;
+  margin: 0 -20px;
+  scroll-snap-type: x proximity;
+}
+.rail > * { scroll-snap-align: start; }
+
+.chip {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  color: var(--on-surface);
+  font: 600 12.5px/1 var(--font);
+  white-space: nowrap;
+}
+.chip .mi { font-size: 16px; color: var(--amethyst); }
+[data-mode="dark"] .chip .mi { color: var(--lilac); }
+.chip.on { background: var(--amethyst); color: #fff; box-shadow: 0 4px 14px rgba(144, 85, 162, 0.35); }
+.chip.on .mi { color: #fff; }
+
+/* Ask Navigator hero card */
+.ask-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 18px;
+  background: var(--cta-gradient);
+  box-shadow: 0 10px 26px rgba(46, 41, 78, 0.18);
+}
+.ask-hero::after {
+  content: "";
+  position: absolute;
+  right: -46px; top: -46px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+}
+.ask-hero > * { position: relative; z-index: 1; }
+.ask-hero .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: 700 10.5px/1.2 var(--font);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.ask-hero .eyebrow i {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: #8df0c0; font-style: normal;
+}
+.ask-hero h3 { font: 700 19px/1.25 var(--font); color: #fff; letter-spacing: -0.3px; margin-top: 10px; }
+.ask-hero p { font: 400 12.5px/1.45 var(--font); color: rgba(255, 255, 255, 0.84); margin-top: 5px; }
+.ask-hero .cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--space-indigo);
+  font: 700 13.5px/1 var(--font);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.ask-hero .cta .mi { font-size: 17px; color: var(--amethyst); }
+
+/* section heading row */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sec-head h2 { font: 700 17.5px/1.3 var(--font); letter-spacing: -0.25px; }
+.sec-head button {
+  font: 600 12px/1 var(--font);
+  color: var(--amethyst);
+  white-space: nowrap;
+  padding: 6px 0;
+}
+[data-mode="dark"] .sec-head button { color: var(--lilac); }
+
+/* section grid card */
+.sec-card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 14px;
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+.sec-card .top { display: flex; align-items: flex-start; justify-content: space-between; }
+.sec-card .nm {
+  font: 600 14px/1.3 var(--font);
+  letter-spacing: -0.15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sec-card .ct { font: 500 11.5px/1.3 var(--font); color: var(--on-surface-muted); margin-top: 3px; }
+.sec-card .arrow { color: var(--on-surface-muted); opacity: 0.5; }
+.sec-card .arrow .mi { font-size: 18px; }
+
+/* recently viewed card */
+.rv-card {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+}
+.rv-card .line { display: flex; align-items: center; gap: 6px; }
+.rv-card .line .mi { font-size: 15px; color: var(--on-surface-muted); flex: none; }
+.rv-card .line span { font: 500 12px/1.35 var(--font); color: var(--on-surface-muted); }
+.rv-card .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rv-card .walk { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 var(--font); color: var(--on-surface-muted); }
+.rv-card .walk .mi { font-size: 16px; }
+.rv-card .goto {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--cta-gradient);
+  color: #fff;
+  font: 700 12.5px/1 var(--font);
+  flex: none;
+}
+.rv-card .goto .mi { font-size: 16px; }
+.bookmark { color: var(--on-surface-muted); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--surface-tint); flex: none; }
+.bookmark .mi { font-size: 17px; }
+.bookmark.on { color: var(--amethyst); }
+
+/* ---- Chrome autofill -------------------------------------------------
+   Chrome paints its own opaque background over a prefilled input, which
+   hides the demo credentials behind a solid block. Repaint it with the
+   field's real surface in both themes. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--on-surface) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+  box-shadow: 0 0 0 1000px var(--card) inset !important;
+  caret-color: var(--on-surface);
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* frosted RoleBadgeChip on the auth gradient */
+.badge-chip.frosted {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--space-indigo);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+[data-mode="dark"] .badge-chip.frosted {
+  background: rgba(227, 216, 241, 0.14);
+  color: var(--on-surface);
+  border-color: rgba(227, 216, 241, 0.24);
 }

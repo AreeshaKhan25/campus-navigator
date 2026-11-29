@@ -85,8 +85,22 @@
   if (theme !== 'light' && theme !== 'dark') theme = 'light';
   if (ORDER.indexOf(screen) < 0) screen = 'home';
 
+  /* Bumped whenever docs/app/* changes so returning visitors are not
+     served a stale screen out of the HTTP cache. */
+  var BUILD = '1795913375';
+
   function load() {
-    frame.src = 'screens/' + screen + '.html';
+    frame.src = 'screens/' + screen + '.html?v=' + BUILD;
+  }
+
+  frame.addEventListener('load', pushTheme);
+
+  /* The shell chrome and the phone share one theme, so the toolbar toggle
+     also flips the screen inside the frame, and the screen's own dark-mode
+     button flips the shell back. */
+  function pushTheme() {
+    if (!frame.contentWindow) return;
+    try { frame.contentWindow.postMessage({ type: 'cn-theme', mode: theme }, '*'); } catch (e) {}
   }
 
   function applyTheme(t) {
@@ -96,6 +110,8 @@
       b.setAttribute('aria-pressed', String(b.dataset.t === t));
     });
     try { localStorage.setItem('cn-theme', t); } catch (e) {}
+    try { localStorage.setItem('cn-mode', t); } catch (e) {}
+    pushTheme();
   }
 
   function applyScreen(s) {
@@ -158,7 +174,12 @@
   window.addEventListener('message', function (e) {
     if (e.source !== frame.contentWindow) return;
     var d = e.data;
-    if (!d || d.type !== 'cn-nav') return;
+    if (!d || !d.type) return;
+    if (d.type === 'cn-mode') {
+      if (d.mode === 'light' || d.mode === 'dark') applyTheme(d.mode);
+      return;
+    }
+    if (d.type !== 'cn-nav') return;
     if (ORDER.indexOf(d.screen) < 0) return;
     applyScreen(d.screen);
   });

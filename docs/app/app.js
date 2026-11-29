@@ -489,8 +489,8 @@
       '</div>' +
 
       /* CampusExplorerIllustration */
-      '<div style="display:grid;place-items:center;padding:10px 0">' +
-        '<svg width="190" height="190" viewBox="0 0 200 200" aria-hidden="true">' +
+      '<div class="grow" style="display:grid;place-items:center;padding:4px 0;min-height:0">' +
+        '<svg width="238" height="238" viewBox="0 0 200 200" aria-hidden="true" style="max-height:100%">' +
           '<circle cx="100" cy="100" r="82" fill="var(--lavender-veil)" opacity=".55"/>' +
           '<circle cx="100" cy="100" r="60" fill="none" stroke="#9055a2" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 7"/>' +
           '<path d="M44 140 Q100 118 156 140" fill="none" stroke="#9055a2" stroke-opacity=".5" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/>' +
@@ -524,7 +524,7 @@
       '<div class="row" style="justify-content:space-between;padding:6px 16px 4px 10px;flex:none">' +
         '<button class="btn-text" data-act="back-welcome">' + icon('arrow_back') + 'Back</button>' +
         (admin ? '<span class="admin-badge">' + icon('shield') + 'Admin</span>'
-               : '<span class="badge-chip info" style="background:rgba(255,255,255,.7)">' + icon('explore') + 'User</span>') +
+               : '<span class="badge-chip frosted">' + icon('explore') + 'User</span>') +
       '</div>' +
       '<div class="grow" style="min-height:0;background:var(--surface);border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(46,41,78,.12);overflow:hidden">' +
         '<div class="scroll" style="padding:22px 20px 28px">' + inner + '</div>' +
@@ -595,54 +595,112 @@
   V.home = function () {
     var first = USER.name.split(' ')[0];
     var recents = [loc('loc-lab-ai'), loc('loc-fac-lib'), loc('loc-lr-204')];
+    var shown = S.filter === 'all' ? SECTIONS : SECTIONS.filter(function (x) { return x.id === S.filter; });
+
+    function secCard(sec, i) {
+      var st = secStyle(sec.name, i);
+      return '<button class="sec-card ripple-host pressable" data-act="section" data-id="' + sec.id + '">' +
+        '<span class="top">' +
+          '<span class="tile-icon" style="background:' + st.bg + ';color:' + st.fg + '">' + icon(st.icon) + '</span>' +
+          '<span class="arrow">' + icon('north_east') + '</span>' +
+        '</span>' +
+        '<span><span class="nm">' + esc(sec.name) + '</span>' +
+        '<span class="ct">' + inSection(sec.id).length + ' ' + tr('locations', 'maqamat') + '</span></span>' +
+        '</button>';
+    }
+
+    function rvCard(l, i) {
+      var st = secStyle(l.secName, i);
+      var walk = [3, 5, 2, 6, 4][i % 5];
+      return '<div class="rv-card">' +
+        '<div class="row gap10">' +
+          '<span class="tile-icon sm" style="background:' + st.bg + ';color:' + st.fg + '">' + icon(st.icon) + '</span>' +
+          '<span class="grow" style="min-width:0">' +
+            (l.route
+              ? '<span class="badge-chip ok">' + icon('route') + tr('Route available', 'Rasta mojood') + '</span>'
+              : '<span class="badge-chip warn">' + icon('wrong_location') + tr('No route', 'Rasta nahi') + '</span>') +
+          '</span>' +
+          '<button class="bookmark ripple-host" data-act="bookmark" title="Save">' + icon('bookmark_border') + '</button>' +
+        '</div>' +
+        '<button data-act="loc" data-id="' + l.id + '" style="text-align:left;width:100%">' +
+          '<span class="t-title-md" style="display:block">' + esc(l.name) + '</span>' +
+          '<span class="line" style="margin-top:5px">' + icon('apartment') +
+            '<span>' + esc(l.building + ', ' + l.floor) + '</span></span>' +
+          '<span class="line" style="margin-top:3px">' + icon('meeting_room') +
+            '<span>' + esc(l.room + ' \u00b7 ' + l.secName) + '</span></span>' +
+        '</button>' +
+        '<div class="foot">' +
+          '<span class="walk">' + icon('directions_walk') + walk + ' ' + tr('min walk', 'minute paidal') + '</span>' +
+          '<button class="goto ripple-host pressable" data-act="go-nav" data-id="' + l.id + '">' +
+            tr('Go', 'Chalein') + icon('near_me') + '</button>' +
+        '</div>' +
+        '</div>';
+    }
 
     return '<div class="scroll pb-nav">' +
-      '<div class="wave-header">' +
-        '<div class="row gap8">' +
-          '<div class="grow"><div class="uni-name ell">' + esc(UNIVERSITY) + '</div>' +
-          '<div class="t-title-lg ell" style="margin-top:2px">' + tr('Good morning, ' + first, 'Subah bakhair, ' + first) + '</div></div>' +
-          headerCtl(USER) +
+      '<div class="wave-header" style="padding-bottom:22px">' +
+
+        '<div class="appbar">' +
+          '<span class="logo">' +
+            '<svg viewBox="0 0 76 86" aria-hidden="true"><path d="M38 4 L70 20 L70 52 C70 68 56 78 38 82 C20 78 6 68 6 52 L6 20 Z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="5"/><path d="M38 24 L50 56 L38 48 L26 56 Z" fill="#fff"/></svg>' +
+          '</span>' +
+          '<span class="wordmark grow ell">Campus Navigator</span>' +
+          '<button class="pill-btn ripple-host" data-act="ur">' + (S.ur ? 'UR' : 'EN') + '</button>' +
+          '<button class="circle-btn ripple-host" data-act="mode" style="width:34px;height:34px">' +
+            icon(S.mode === 'dark' ? 'light_mode' : 'dark_mode') + '</button>' +
         '</div>' +
-        '<button class="search-pill ripple-host mt16" data-act="search">' + icon('search') +
-          '<span class="ell">' + tr('Search rooms, teachers, facilities', 'Kamray, asatiza ya sahuliyat talash karein') + '</span></button>' +
+
+        '<div class="row gap12 mt16">' +
+          '<span class="avatar-wrap"><span class="avatar" style="width:48px;height:48px;font-size:16px">' +
+            initials(USER.name) + '</span><span class="online"></span></span>' +
+          '<div class="grow" style="min-width:0">' +
+            '<div class="uni-name ell">' + esc(UNIVERSITY) + '</div>' +
+            '<div class="t-display-sm ell" style="margin-top:1px">' +
+              tr('Good morning, ' + first, 'Subah bakhair, ' + first) + '</div>' +
+          '</div>' +
+          '<button class="circle-btn bell ripple-host" data-act="notifications">' +
+            icon('notifications') + '<span class="ping"></span></button>' +
+        '</div>' +
+
+        '<div class="mt12"><span class="sync-strip">' + icon(S.offline ? 'cloud_off' : 'cloud_done') +
+          '<span class="ell">' + (S.offline
+            ? tr('Offline \u00b7 showing cached campus data', 'Offline \u00b7 mehfooz data')
+            : tr('Campus map synced 2h ago', 'Campus map 2 ghante pehle sync hua')) + '</span></span></div>' +
+
+        '<div class="search-pill mt16">' + icon('search') +
+          '<button class="grow ell" data-act="search" style="text-align:left;font:400 14px/1 var(--font);color:var(--blue-slate)">' +
+            tr('Search rooms, teachers, facilities', 'Kamray, asatiza ya sahuliyat talash karein') + '</button>' +
+          '<button class="mic ripple-host" data-act="voice" title="Voice search">' + icon('mic') + '</button>' +
+        '</div>' +
       '</div>' +
 
       '<div class="pad">' +
-        (S.offline ? '<div class="offline-banner">' + icon('cloud_off') + '<span class="grow">' +
-          tr('Offline mode · Showing cached campus sections and routes.', 'Offline mode · Mehfooz campus data dikhaya ja raha hai.') +
-          '</span></div><div class="mt16"></div>' : '') +
-
-        '<div class="ask-card ripple-host" data-act="ask">' +
-          '<div class="badge">' + icon('auto_awesome') + '</div>' +
-          '<div class="grow"><h3>Ask Navigator</h3><p>' +
-            tr('Instant AI answers about campus navigation & rooms', 'Campus raston aur kamron ke baray mein AI madad') + '</p></div>' +
-          '<span class="go">' + tr('Ask', 'Poochein') + '</span>' +
+        '<div class="rail">' +
+          '<button class="chip ripple-host' + (S.filter === 'all' ? ' on' : '') + '" data-act="filter" data-id="all">' +
+            icon('apps') + tr('All', 'Tamam') + '</button>' +
+          SECTIONS.map(function (x, i) {
+            return '<button class="chip ripple-host' + (S.filter === x.id ? ' on' : '') + '" data-act="filter" data-id="' + x.id + '">' +
+              icon(secStyle(x.name, i).icon) + esc(x.name) + '</button>';
+          }).join('') +
         '</div>' +
 
-        '<div class="row mt24" style="justify-content:space-between">' +
-          '<div class="t-title-lg">' + tr('Sections', 'Hissay (Sections)') + '</div>' +
-          '<button data-act="tab" data-to="browse" style="font:600 12px/1 var(--font);color:var(--amethyst);padding:8px">' +
-            tr('See all', 'Sab dekhein') + '</button>' +
+        '<div class="ask-hero mt18">' +
+          '<span class="eyebrow"><i></i>Campus AI</span>' +
+          '<h3>' + tr('Need quick directions?', 'Rasta chahiye?') + '</h3>' +
+          '<p>' + tr('Ask how the app works, or find any lecture hall, lab or faculty office in seconds.',
+                     'Poochein app kaise chalti hai, ya koi bhi lecture hall, lab ya daftar secondon mein dhoondein.') + '</p>' +
+          '<button class="cta ripple-host pressable" data-act="ask">' + icon('auto_awesome') + 'Ask Navigator</button>' +
         '</div>' +
 
-        '<div class="grid2 mt8">' + SECTIONS.map(function (s, i) {
-          var st = secStyle(s.name, i);
-          return '<button class="section-tile ripple-host pressable" data-act="section" data-id="' + s.id + '">' +
-            '<span class="tile-icon" style="background:' + st.bg + ';color:' + st.fg + '">' + icon(st.icon) + '</span>' +
-            '<span><span class="t-title-md ell" style="display:block">' + esc(s.name) + '</span>' +
-            '<span class="t-body-sm" style="display:block;margin-top:2px">' + inSection(s.id).length + ' ' + tr('locations', 'maqamat') + '</span></span>' +
-            '</button>';
+        '<div class="sec-head mt24"><h2>' + tr('Campus Sections', 'Campus ke Hissay') + '</h2>' +
+          '<button data-act="tab" data-to="browse">' + tr('Explore all', 'Sab dekhein') + '</button></div>' +
+        '<div class="grid2 mt12">' + shown.map(function (x) {
+          return secCard(x, SECTIONS.indexOf(x));
         }).join('') + '</div>' +
 
-        '<div class="t-title-lg mt24">' + tr('Recently viewed', 'Haal hi mein dekhe gaye') + '</div>' +
-        '<div class="row gap12 mt12" style="overflow-x:auto;padding-bottom:4px">' + recents.map(function (l, i) {
-          var st = secStyle(l.secName, i);
-          return '<button class="list-card ripple-host pressable" data-act="loc" data-id="' + l.id + '" style="width:248px;flex:none">' +
-            '<span class="tile-icon sm" style="background:' + st.bg + ';color:' + st.fg + '">' + icon(st.icon) + '</span>' +
-            '<span class="grow" style="min-width:0"><span class="t-title-md ell" style="display:block">' + esc(l.name) + '</span>' +
-            '<span class="t-body-sm ell" style="display:block;margin-top:2px">' + esc([l.building, l.floor, l.room].join(' · ')) + '</span></span>' +
-            '</button>';
-        }).join('') + '</div>' +
+        '<div class="sec-head mt24"><h2>' + tr('Recently viewed', 'Haal hi mein dekhe gaye') + '</h2>' +
+          '<button data-act="tab" data-to="browse">' + tr('View map', 'Naqsha dekhein') + '</button></div>' +
+        '<div class="col gap12 mt12">' + recents.map(rvCard).join('') + '</div>' +
       '</div></div>' + userNav(0);
   };
 
@@ -1032,7 +1090,7 @@
         '</div>' +
         '<button class="gpill ripple-host pressable admin" data-act="save-capture">' + icon('save') + 'Save location</button>' +
         '<div style="height:8px"></div>' +
-      '</div></div>' + adminNav(2);
+      '</div></div>' + adminNav(-1);
   };
 
   /* ---- AdminRouteEditorScreen ---- */
@@ -1109,7 +1167,14 @@
 
   var ACT = {
     /* --- preferences --- */
-    mode: function () { S.mode = S.mode === 'dark' ? 'light' : 'dark'; save(); render(); },
+    mode: function () {
+      S.mode = S.mode === 'dark' ? 'light' : 'dark';
+      save();
+      render();
+      if (EMBEDDED) {
+        try { window.parent.postMessage({ type: 'cn-mode', mode: S.mode }, '*'); } catch (e) {}
+      }
+    },
     ur: function () { S.ur = !S.ur; save(); render(); },
 
     /* --- splash / welcome --- */
@@ -1172,18 +1237,32 @@
     loc: function (el) { S.locId = el.dataset.id; save(); go('location'); },
     filter: function (el) { S.filter = el.dataset.id; render(); },
 
+    notifications: function () { snack(tr('No new campus notices right now.', 'Abhi koi naya ailaan nahi hai.')); },
+    voice: function () { snack(tr('Voice search needs microphone permission.', 'Awaazi talash ke liye mic ki ijazat darkar hai.')); },
+    bookmark: function (el) {
+      el.classList.toggle('on');
+      var on = el.classList.contains('on');
+      el.querySelector('.mi').textContent = on ? 'bookmark' : 'bookmark_border';
+      snack(on ? tr('Saved to your shortcuts', 'Shortcuts mein mehfooz') : tr('Removed from shortcuts', 'Shortcuts se hata diya'));
+    },
+    'go-nav': function (el) {
+      S.locId = el.dataset.id; save();
+      snack(tr('Building route\u2026', 'Rasta banaya ja raha hai\u2026'));
+      go('navigation', 700);
+    },
+
     search: function () {
-      var hdr = document.querySelector('.wave-header');
-      var pill = hdr && hdr.querySelector('.search-pill');
+      var pill = document.querySelector('.search-pill');
       if (!pill) return;
-      pill.outerHTML = '<div class="search-pill">' + icon('search') +
-        '<input class="search-input" id="q" placeholder="' + tr('Search rooms, teachers, facilities', 'Kamray, asatiza talash karein') + '">' +
-        '<button class="mi" data-act="search-clear" style="font-size:20px;color:var(--blue-slate)">close</button></div>';
+      pill.innerHTML = icon('search') +
+        '<input class="search-input" id="q" placeholder="' +
+        tr('Search rooms, teachers, facilities', 'Kamray, asatiza talash karein') + '">' +
+        '<button class="mic ripple-host" data-act="search-clear" title="Clear">' + icon('close') + '</button>';
       var q = document.getElementById('q');
       q.focus();
       q.addEventListener('input', function () {
         var v = q.value.trim().toLowerCase();
-        var tiles = document.querySelectorAll('[data-act="section"], [data-act="loc"]');
+        var tiles = document.querySelectorAll('.sec-card, .rv-card, .list-card');
         tiles.forEach(function (t) {
           var hit = !v || t.textContent.toLowerCase().indexOf(v) >= 0;
           t.style.display = hit ? '' : 'none';
@@ -1326,6 +1405,17 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter') return;
     if (ev.target && ev.target.id === 'ask-in') { ev.preventDefault(); ask(ev.target.value); }
+  });
+
+  /* The preview shell owns the theme while we are framed. */
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || d.type !== 'cn-theme') return;
+    if (d.mode !== 'light' && d.mode !== 'dark') return;
+    if (d.mode === S.mode) return;
+    S.mode = d.mode;
+    save();
+    render();
   });
 
   render();
